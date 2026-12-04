@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CalculadoraWF · Diagrama del proyecto</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --ink: #1f2328; --muted: #5f6670; --line: #8a919b;
+    --border: #d9dce1; --ui: #2f6fdb; --ui-bg: #eaf1fd; --logic: #b5650d; --logic-bg: #fcf1e4;
+    --model: #2b8a57; --model-bg: #e6f4ec; --entry: #6b4fbb; --entry-bg: #efebfa; --err: #c23b3b; --err-bg: #fbeaea;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16181c; --surface: #1e2126; --ink: #e8eaed; --muted: #a0a7b1; --line: #7d8590;
+      --border: #343941; --ui: #7aa7f5; --ui-bg: #1c2a42; --logic: #e7a45a; --logic-bg: #3a2a17;
+      --model: #6fcf98; --model-bg: #173327; --entry: #b29df0; --entry-bg: #2a2340; --err: #f08a8a; --err-bg: #3d1e1e;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.55 "Segoe UI", system-ui, -apple-system, sans-serif; }
+  main { max-width: 1080px; margin: 0 auto; padding: 40px 24px 64px; }
+  h1 { font-size: 28px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  h2 { font-size: 19px; margin: 48px 0 6px; }
+  .sub { color: var(--muted); margin: 0 0 8px; }
+  .chip { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px;
+          border: 1px solid var(--border); color: var(--muted); margin-right: 6px; }
+  figure { margin: 16px 0 0; background: var(--surface); border: 1px solid var(--border);
+           border-radius: 12px; padding: 16px; }
+  svg { width: 100%; height: auto; display: block; }
+  svg text { fill: var(--ink); font-family: "Segoe UI", system-ui, sans-serif; }
+  .t-title { font-weight: 600; font-size: 15px; }
+  .t-file  { font-size: 11.5px; fill: var(--muted); font-family: Consolas, ui-monospace, monospace; }
+  .t-body  { font-size: 12.5px; }
+  .t-mono  { font-size: 12px; font-family: Consolas, ui-monospace, monospace; }
+  .t-edge  { font-size: 11.5px; fill: var(--muted); }
+  .ui    rect.box { fill: var(--ui-bg);    stroke: var(--ui); }
+  .logic rect.box { fill: var(--logic-bg); stroke: var(--logic); }
+  .model rect.box { fill: var(--model-bg); stroke: var(--model); }
+  .entry rect.box { fill: var(--entry-bg); stroke: var(--entry); }
+  .err   rect.box { fill: var(--err-bg);   stroke: var(--err); }
+  .abstract rect.box { fill: var(--model-bg); stroke: var(--model); stroke-dasharray: 6 4; }
+  .t-italic { font-style: italic; }
+  .inherit { fill: none; stroke: var(--model); stroke-width: 1.6; }
+  .ok   { color: var(--model); font-weight: 600; }
+  rect.box { stroke-width: 1.5; }
+  .edge { fill: none; stroke: var(--line); stroke-width: 1.6; }
+  .edge.dash { stroke-dasharray: 5 4; }
+  .edge.no { stroke: var(--err); }
+  .edge.yes { stroke: var(--model); }
+  .diamond { fill: var(--surface); stroke: var(--logic); stroke-width: 1.5; }
+  .legend { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px; font-size: 13px; color: var(--muted); }
+  .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px;
+                         margin-right: 6px; vertical-align: -1px; border: 1.5px solid; }
+  .lg-entry::before { background: var(--entry-bg); border-color: var(--entry) !important; }
+  .lg-ui::before    { background: var(--ui-bg);    border-color: var(--ui) !important; }
+  .lg-logic::before { background: var(--logic-bg); border-color: var(--logic) !important; }
+  .lg-model::before { background: var(--model-bg); border-color: var(--model) !important; }
+  .lg-abstract::before { background: var(--model-bg); border-color: var(--model) !important; border-style: dashed !important; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 16px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+  .card h3 { margin: 0 0 8px; font-size: 15px; }
+  .card ol, .card ul { margin: 0; padding-left: 20px; }
+  .card li { margin: 4px 0; }
+  code { font-family: Consolas, ui-monospace, monospace; font-size: 13px; background: var(--bg);
+         padding: 1px 5px; border-radius: 4px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 12.5px; }
+  .warn { border-left: 3px solid var(--logic); }
+</style>
+</head>
+<body>
+<main>
+  <h1>CalculadoraWF</h1>
+  <p class="sub">Inventario de materiales escolares en Windows Forms. Los datos viven solo en memoria mientras la aplicación está abierta.</p>
+  <span class="chip">.NET 10 · net10.0-windows</span><span class="chip">WinForms</span><span class="chip">Sin base de datos</span>
+
+  <!-- ============ 1. ARQUITECTURA ============ -->
+  <h2>1. Arquitectura y dependencias</h2>
+  <p class="sub">Qué componente crea, llama o lee a cuál. Las flechas siguen la dirección de la llamada.</p>
+  <figure>
+    <svg viewBox="0 0 1000 680" role="img" aria-label="Diagrama de arquitectura de CalculadoraWF">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--line)"/>
+        </marker>
+        <marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+          <path d="M0,0 L12,6 L0,12 z" fill="var(--surface)" stroke="var(--model)" stroke-width="1.4"/>
+        </marker>
+      </defs>
+
+      <!-- Program -->
+      <g class="entry">
+        <rect class="box" x="400" y="20" width="200" height="62" rx="10"/>
+        <text class="t-title" x="500" y="46" text-anchor="middle">Program</text>
+        <text class="t-file" x="500" y="66" text-anchor="middle">Program.cs · Main()</text>
+      </g>
+
+      <!-- Form1 -->
+      <g class="ui">
+        <rect class="box" x="40" y="140" width="400" height="160" rx="10"/>
+        <text class="t-title" x="60" y="166">Form1 · Vista principal</text>
+        <text class="t-file" x="60" y="184">Form1.cs / Form1.Designer.cs</text>
+        <text class="t-body" x="60" y="210">• dataTable (DataGridView) + links Editar / Eliminar</text>
+        <text class="t-body" x="60" y="230">• Filtros: categoryFilter, brandFilter, botón Limpiar</text>
+        <text class="t-body" x="60" y="250">• Botón Agregar</text>
+        <text class="t-mono" x="60" y="276">List&lt;Material&gt; materials  ← estado en memoria</text>
+      </g>
+
+      <!-- AddMaterial -->
+      <g class="ui">
+        <rect class="box" x="560" y="140" width="400" height="160" rx="10"/>
+        <text class="t-title" x="580" y="166">AddMaterial · Diálogo modal</text>
+        <text class="t-file" x="580" y="184">AddMaterial.cs / AddMaterial.Designer.cs</text>
+        <text class="t-body" x="580" y="210">• Campos: nombre, descripción, categoría, marca,</text>
+        <text class="t-body" x="580" y="228">   existencia mín./máx., código de barras</text>
+        <text class="t-body" x="580" y="250">• Modo crear o editar (según materialToEdit)</text>
+        <text class="t-mono" x="580" y="276">CreatedMaterial = la misma lista de Form1</text>
+      </g>
+
+      <!-- Material -->
+      <g class="model">
+        <rect class="box" x="40" y="380" width="190" height="130" rx="10"/>
+        <text class="t-title" x="58" y="406">Material</text>
+        <text class="t-file" x="58" y="424">Models/Materials.cs</text>
+        <text class="t-body" x="58" y="450">2 constructores</text>
+        <text class="t-mono" x="58" y="470">Update(...)</text>
+        <text class="t-mono" x="58" y="490">AddStock() / (n)</text>
+      </g>
+
+      <!-- InventoryItem (abstracta) -->
+      <g class="abstract">
+        <rect class="box" x="40" y="570" width="400" height="96" rx="10"/>
+        <text class="t-title" x="58" y="596">InventoryItem <tspan class="t-italic" style="font-weight:400">«abstract»</tspan></text>
+        <text class="t-file" x="58" y="614">Models/InventoryItem.cs</text>
+        <text class="t-mono" x="58" y="638">Id · Name · Description · AdmissionDate</text>
+        <text class="t-mono" x="58" y="656">abstract GetSummary() · abstract NeedsRestock()</text>
+      </g>
+      <path class="inherit" d="M135 510 V568" marker-end="url(#tri)"/>
+      <text class="t-edge" x="145" y="545" style="fill:var(--model)">hereda</text>
+
+      <!-- MaterialOptions -->
+      <g class="model">
+        <rect class="box" x="250" y="380" width="190" height="130" rx="10"/>
+        <text class="t-title" x="268" y="406">MaterialOptions</text>
+        <text class="t-file" x="268" y="424">Models/MaterialOptions.cs</text>
+        <text class="t-body" x="268" y="450">Catálogos estáticos:</text>
+        <text class="t-body" x="268" y="470">• 11 categorías</text>
+        <text class="t-body" x="268" y="490">• 10 marcas</text>
+      </g>
+
+      <!-- MaterialController -->
+      <g class="logic">
+        <rect class="box" x="560" y="380" width="400" height="130" rx="10"/>
+        <text class="t-title" x="580" y="406">MaterialController · Validación</text>
+        <text class="t-file" x="580" y="424">controllers/MaterialController.cs (static)</text>
+        <text class="t-mono" x="580" y="450">Validate(campos...) / Validate(Material)</text>
+        <text class="t-body" x="580" y="472">Nombre ≤ 50 · Descripción ≤ 100 · mín ≤ máx</text>
+        <text class="t-body" x="580" y="492">Código de barras con [GeneratedRegex] (12 alfanum.)</text>
+      </g>
+
+      <!-- Edges -->
+      <path class="edge" d="M500 82 V110 H240 V138" marker-end="url(#arr)"/>
+      <text class="t-edge" x="250" y="104">Application.Run(new Form1())</text>
+
+      <path class="edge" d="M440 195 H558" marker-end="url(#arr)"/>
+      <text class="t-edge" x="499" y="187" text-anchor="middle">ShowDialog()</text>
+      <text class="t-edge" x="499" y="212" text-anchor="middle">(lista, material?)</text>
+
+      <path class="edge dash" d="M560 255 H442" marker-end="url(#arr)"/>
+      <text class="t-edge" x="499" y="247" text-anchor="middle">Close()</text>
+      <text class="t-edge" x="499" y="272" text-anchor="middle">→ Refresh…()</text>
+
+      <path class="edge" d="M760 300 V378" marker-end="url(#arr)"/>
+      <text class="t-edge" x="770" y="344">Validate()</text>
+
+      <path class="edge" d="M135 300 V378" marker-end="url(#arr)"/>
+      <text class="t-edge" x="145" y="344">filtra / elimina</text>
+
+      <path class="edge" d="M345 300 V378" marker-end="url(#arr)"/>
+      <text class="t-edge" x="282" y="344">filtros</text>
+
+      <path class="edge" d="M600 300 V330 H415 V378" marker-end="url(#arr)"/>
+      <text class="t-edge" x="508" y="347" text-anchor="middle">llena combos</text>
+
+      <path class="edge dash" d="M580 300 V318 H190 V378" marker-end="url(#arr)"/>
+      <text class="t-edge" x="358" y="312">new Material(...) / Update()</text>
+    </svg>
+    <div class="legend">
+      <span class="lg-entry">Punto de entrada</span>
+      <span class="lg-ui">Formularios (UI)</span>
+      <span class="lg-logic">Lógica / validación</span>
+      <span class="lg-model">Modelos</span>
+      <span class="lg-abstract">Clase abstracta</span>    </div>
+  </figure>
+
+  <!-- ============ 2. FLUJO AGREGAR / EDITAR ============ -->
+  <h2>2. Flujo: agregar o editar un material</h2>
+  <p class="sub">Los dos casos usan el mismo diálogo; lo único que cambia es si se pasa un <code>Material</code> existente.</p>
+  <figure>
+    <svg viewBox="0 0 1000 290" role="img" aria-label="Flujo de agregar o editar material">
+      <defs>
+        <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--line)"/>
+        </marker>
+        <marker id="arrY" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--model)"/>
+        </marker>
+        <marker id="arrN" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--err)"/>
+        </marker>
+      </defs>
+
+      <g class="ui">
+        <rect class="box" x="10" y="30" width="160" height="70" rx="10"/>
+        <text class="t-title" x="90" y="58" text-anchor="middle">Clic «Agregar»</text>
+        <text class="t-body" x="90" y="80" text-anchor="middle">o link «Editar»</text>
+      </g>
+      <g class="ui">
+        <rect class="box" x="200" y="30" width="170" height="70" rx="10"/>
+        <text class="t-title" x="285" y="58" text-anchor="middle">AddMaterial</text>
+        <text class="t-body" x="285" y="80" text-anchor="middle">crear / editar (precarga)</text>
+      </g>
+      <g class="ui">
+        <rect class="box" x="400" y="30" width="160" height="70" rx="10"/>
+        <text class="t-title" x="480" y="58" text-anchor="middle">Clic «Agregar»</text>
+        <text class="t-body" x="480" y="80" text-anchor="middle">o «Guardar cambios»</text>
+      </g>
+
+      <polygon class="diamond" points="680,15 770,65 680,115 590,65"/>
+      <text class="t-title" x="680" y="61" text-anchor="middle" style="font-size:13px">Validate()</text>
+      <text class="t-body" x="680" y="79" text-anchor="middle">¿sin errores?</text>
+
+      <g class="model">
+        <rect class="box" x="810" y="30" width="180" height="70" rx="10"/>
+        <text class="t-title" x="900" y="58" text-anchor="middle">Guardar Material</text>
+        <text class="t-body" x="900" y="80" text-anchor="middle">new Material(...) o Update(...)</text>
+      </g>
+
+      <g class="err">
+        <rect class="box" x="590" y="190" width="180" height="70" rx="10"/>
+        <text class="t-title" x="680" y="218" text-anchor="middle">MessageBox</text>
+        <text class="t-body" x="680" y="240" text-anchor="middle">«Revisar datos» + errores</text>
+      </g>
+
+      <g class="ui">
+        <rect class="box" x="810" y="190" width="180" height="70" rx="10"/>
+        <text class="t-title" x="900" y="218" text-anchor="middle">Close() → Form1</text>
+        <text class="t-body" x="900" y="240" text-anchor="middle">RefreshMaterials()</text>
+      </g>
+
+      <path class="edge" d="M170 65 H198" marker-end="url(#arr2)"/>
+      <path class="edge" d="M370 65 H398" marker-end="url(#arr2)"/>
+      <path class="edge" d="M560 65 H588" marker-end="url(#arr2)"/>
+      <path class="edge yes" d="M770 65 H808" marker-end="url(#arrY)"/>
+      <text class="t-edge" x="789" y="57" text-anchor="middle" style="fill:var(--model)">Sí</text>
+      <path class="edge no" d="M680 115 V188" marker-end="url(#arrN)"/>
+      <text class="t-edge" x="690" y="156" style="fill:var(--err)">No</text>
+      <path class="edge no dash" d="M590 225 H480 V102" marker-end="url(#arrN)"/>
+      <text class="t-edge" x="490" y="160">corregir y reintentar</text>
+      <path class="edge" d="M900 100 V188" marker-end="url(#arr2)"/>
+    </svg>
+  </figure>
+
+  <!-- ============ OTROS FLUJOS ============ -->
+  <div class="grid">
+    <div class="card">
+      <h3>Eliminar</h3>
+      <ol>
+        <li>Clic en el link <b>Eliminar</b> de una fila (<code>dataTable_CellContentClick</code>).</li>
+        <li>Confirmación <i>«¿Deseas eliminar…?»</i> (Sí / No).</li>
+        <li>Si es Sí: <code>materials.Remove(material)</code>.</li>
+        <li>Se renumeran los Id: 1, 2, 3…</li>
+        <li><code>RefreshMaterials()</code> redibuja la tabla.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Filtrar</h3>
+      <ol>
+        <li>Cambio en <code>categoryFilter</code> o <code>brandFilter</code> → <code>FilterSelectionChanged</code>.</li>
+        <li><code>RefreshMaterials()</code> aplica un <code>Where</code> por categoría y marca («Categoría» / «Marca» = sin filtro).</li>
+        <li>Si no hay filas, <code>emptyStateLabel</code> muestra un mensaje según el filtro activo.</li>
+        <li><b>Limpiar</b> regresa ambos combos a su valor por defecto.</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- ============ 3. MODELO ============ -->
+  <h2>3. Modelo <code>Material</code> (hereda de <code>InventoryItem</code>)</h2>
+  <p class="sub">Las propiedades marcadas con <b>base</b> se declaran en la clase abstracta. Fuera de la clase solo se pueden leer; para cambiarlas se usan los constructores y <code>Update(...)</code>.</p>
+  <div class="card" style="margin-top:12px">
+    <table>
+      <thead><tr><th>Propiedad</th><th>Tipo</th><th>Columna en la tabla</th><th>Origen del valor</th></tr></thead>
+      <tbody>
+        <tr><td><code>Id</code> · base</td><td>int</td><td>Id</td><td>Autonumérico (máx + 1); se renumera al eliminar</td></tr>
+        <tr><td><code>Name</code> · base</td><td>string</td><td>Nombre</td><td>nameBox (obligatorio, ≤ 50)</td></tr>
+        <tr><td><code>Description</code> · base</td><td>string</td><td>Descripción</td><td>descriptionBox (obligatorio, ≤ 100)</td></tr>
+        <tr><td><code>Category</code></td><td>string</td><td>Categoría</td><td>categoryMaterial ← MaterialOptions.Categories</td></tr>
+        <tr><td><code>Brand</code></td><td>string</td><td>Marca</td><td>brandBox ← MaterialOptions.Brands</td></tr>
+        <tr><td><code>Quantity</code></td><td>int</td><td>Cantidad</td><td>0 por defecto (constructor corto); sube con <code>AddStock()</code></td></tr>
+        <tr><td><code>MinimumExistence</code></td><td>int</td><td>Existencia mínima</td><td>minimumExistence (≤ máxima)</td></tr>
+        <tr><td><code>MaximumExistence</code></td><td>int</td><td>Existencia máxima</td><td>maximumExistence</td></tr>
+        <tr><td><code>BarCode</code></td><td>string</td><td>Código de barra</td><td>barcodeBox (12 alfanuméricos)</td></tr>
+        <tr><td><code>AdmissionDate</code> · base</td><td>DateTime (solo lectura)</td><td>Fecha de ingreso</td><td><code>DateTime.Now</code> en el constructor de <code>InventoryItem</code></td></tr>
+      </tbody>
+    </table>
+    <h3 style="margin:18px 0 8px;font-size:14px">Métodos</h3>
+    <table>
+      <thead><tr><th>Método</th><th>Dónde</th><th>Qué hace</th></tr></thead>
+      <tbody>
+        <tr><td><code>Material(... , quantity)</code> / <code>Material(...)</code></td><td>Material</td><td>Constructor completo y su sobrecarga sin cantidad (encadenada con <code>: this(...)</code>)</td></tr>
+        <tr><td><code>Update(...)</code></td><td>Material</td><td>Cambia los datos editables al guardar una edición</td></tr>
+        <tr><td><code>AddStock()</code> / <code>AddStock(int)</code></td><td>Material</td><td>Sobrecarga: suma 1 unidad o una cantidad dada (&gt; 0)</td></tr>
+        <tr><td><code>GetSummary()</code></td><td>abstracto en InventoryItem → override en Material</td><td>«Nombre (Marca) – Categoría»; también lo usa <code>ToString()</code></td></tr>
+        <tr><td><code>NeedsRestock()</code></td><td>abstracto en InventoryItem → override en Material</td><td><code>Quantity &lt; MinimumExistence</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ============ DIRECTRICES ============ -->
+  <h2>4. Cumplimiento de directrices</h2>
+  <div class="card" style="margin-top:12px">
+    <table>
+      <thead><tr><th>Directriz</th><th>Estado</th><th>Dónde se ve</th></tr></thead>
+      <tbody>
+        <tr><td>Clases normales</td><td class="ok">✓ Cumple</td><td><code>Material</code> con atributos encapsulados y métodos (<code>Update</code>, <code>AddStock</code>, <code>GetSummary</code>, <code>NeedsRestock</code>)</td></tr>
+        <tr><td>Constructores</td><td class="ok">✓ Cumple</td><td><code>InventoryItem</code> (protegido), <code>Material</code> ×2 con <code>: base</code> / <code>: this</code>; <code>AddMaterial</code> ×2</td></tr>
+        <tr><td>Clases abstractas</td><td class="ok">✓ Cumple</td><td><code>InventoryItem</code> con <code>GetSummary()</code> y <code>NeedsRestock()</code> abstractos</td></tr>
+        <tr><td>Sobrecargas</td><td class="ok">✓ Cumple</td><td><code>AddStock()</code>/<code>AddStock(int)</code>, <code>Validate(campos)</code>/<code>Validate(Material)</code>, <code>RefreshMaterials()</code>/<code>RefreshMaterials(cat, marca)</code></td></tr>
+        <tr><td>Optimización</td><td class="ok">✓ Cumple</td><td>Filtros cargados una vez · filas agregadas con un solo <code>AddRange</code> · alto solo de filas visibles (<code>DisplayedCells</code>) · <code>[GeneratedRegex]</code> · diálogos liberados con <code>using</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ============ OBSERVACIONES ============ -->
+  <h2>5. Observaciones</h2>
+  <div class="card warn" style="margin-top:12px">
+    <ul>
+      <li><b>Sin persistencia:</b> la lista <code>materials</code> vive en <code>Form1</code>; al cerrar la app se pierde todo.</li>
+      <li><b>Lista compartida por referencia:</b> <code>AddMaterial</code> agrega o edita directamente sobre la lista de <code>Form1</code>; no devuelve un resultado.</li>
+      <li><b>Cantidad:</b> el modelo ya la soporta, pero el formulario no tiene un campo para escribirla, así que siempre empieza en 0.</li>
+      <li>En <code>AddMaterial.Designer.cs</code>, <code>label6</code> (existencia máxima) también dice «Minima existencia».</li>
+      <li>Hay varios manejadores vacíos (<code>label1_Click</code>, <code>button3_Click</code>, <code>groupBox1_Enter</code>…) generados por el diseñador.</li>
+    </ul>
+  </div>
+</main>
+</body>
+</html>
