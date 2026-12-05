@@ -2,6 +2,8 @@
   <Project Path="CalculadoraWF.Entities/CalculadoraWF.Entities.csproj" />
   <Project Path="CalculadoraWF.DataAccess/CalculadoraWF.DataAccess.csproj" />
   <Project Path="CalculadoraWF.Business/CalculadoraWF.Business.csproj" />
-  <Project Path="CalculadoraWF.Api/CalculadoraWF.Api.csproj" />
+  <Project Path="CalculadoraWF.Api/CalculadoraWF.Api.csproj">
+    <BuildDependency Project="CalculadoraWF/CalculadoraWF.csproj" />
+  </Project>
   <Project Path="CalculadoraWF/CalculadoraWF.csproj" />
 </Solution>
