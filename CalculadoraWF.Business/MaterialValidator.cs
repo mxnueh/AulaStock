@@ -1,9 +1,9 @@
 using System.Text.RegularExpressions;
-using CalculadoraWF.Models;
+using CalculadoraWF.Entities;
 
-namespace CalculadoraWF.Controllers
+namespace CalculadoraWF.Business
 {
-    public static partial class MaterialController
+    public static partial class MaterialValidator
     {
         // El generador de .NET crea el código del Regex al compilar (sin costo al ejecutar).
         [GeneratedRegex("^[A-Za-z0-9]{12}$")]

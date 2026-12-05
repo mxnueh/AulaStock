@@ -1,4 +1,4 @@
-namespace CalculadoraWF.Models
+namespace CalculadoraWF.Entities
 {
     public static class MaterialOptions
     {

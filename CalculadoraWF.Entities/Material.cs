@@ -1,4 +1,6 @@
-﻿namespace CalculadoraWF.Models
+﻿using System.Text.Json.Serialization;
+
+namespace CalculadoraWF.Entities
 {
     public class Material : InventoryItem
     {
@@ -8,6 +10,21 @@
         public int MinimumExistence { get; private set; }
         public int MaximumExistence { get; private set; }
         public string BarCode { get; private set; } = string.Empty;
+
+        // Constructor para reconstruir un material ya guardado (base de datos o JSON de la API)
+        [JsonConstructor]
+        public Material(int id, string name, string description, string category, string brand,
+                        int minimumExistence, int maximumExistence, string barCode, int quantity,
+                        DateTime admissionDate)
+            : base(id, name, description, admissionDate)
+        {
+            Category = category;
+            Brand = brand;
+            MinimumExistence = minimumExistence;
+            MaximumExistence = maximumExistence;
+            BarCode = barCode;
+            Quantity = quantity;
+        }
 
         // Constructor completo
         public Material(int id, string name, string description, string category, string brand,

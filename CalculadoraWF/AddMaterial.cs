@@ -1,5 +1,5 @@
-﻿using CalculadoraWF.Controllers;
-using CalculadoraWF.Models;
+﻿using CalculadoraWF.Entities;
+using CalculadoraWF.Services;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -12,25 +12,50 @@ namespace CalculadoraWF
 {
     public partial class AddMaterial : Form
     {
-        public List<Material> CreatedMaterial { get; }
+        private readonly MaterialApiClient apiClient;
         private readonly Material? materialBeingEdited;
 
-        public AddMaterial() : this(new List<Material>())
+        public AddMaterial() : this(new MaterialApiClient())
         {
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        // La validación se hace en la capa de negocio (servidor); aquí solo se envían los datos.
+        private async void button1_Click(object sender, EventArgs e)
         {
-            var errors = MaterialController.Validate(
+            int.TryParse(minimumExistence.SelectedItem?.ToString(), out var minimum);
+            int.TryParse(maximumExistence.SelectedItem?.ToString(), out var maximum);
+
+            var material = new Material(
+                materialBeingEdited?.Id ?? 0,
                 nameBox.Text,
                 descriptionBox.Text,
-                categoryMaterial.SelectedItem?.ToString(),
-                brandBox.SelectedItem?.ToString(),
-                minimumExistence.SelectedItem?.ToString(),
-                maximumExistence.SelectedItem?.ToString(),
-                barcodeBox.Text,
-                out var minimum,
-                out var maximum);
+                categoryMaterial.SelectedItem?.ToString() ?? string.Empty,
+                brandBox.SelectedItem?.ToString() ?? string.Empty,
+                minimum,
+                maximum,
+                barcodeBox.Text);
+
+            List<string> errors;
+            button1.Enabled = false;
+            try
+            {
+                errors = materialBeingEdited is not null
+                    ? await apiClient.UpdateAsync(material)
+                    : await apiClient.CreateAsync(material);
+            }
+            catch (HttpRequestException)
+            {
+                MessageBox.Show(
+                    $"No se pudo conectar con la API en {MaterialApiClient.BaseAddress}.",
+                    "Error de conexión",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+                return;
+            }
+            finally
+            {
+                button1.Enabled = true;
+            }
 
             if (errors.Count > 0)
             {
@@ -42,29 +67,13 @@ namespace CalculadoraWF
                 return;
             }
 
-            var name = nameBox.Text;
-            var description = descriptionBox.Text;
-            var barcode = barcodeBox.Text;
-            var category = categoryMaterial.SelectedItem?.ToString() ?? string.Empty;
-            var brand = brandBox.SelectedItem?.ToString() ?? string.Empty;
-
-            if (materialBeingEdited is not null)
-            {
-                materialBeingEdited.Update(name, description, category, brand, minimum, maximum, barcode);
-            }
-            else
-            {
-                var nextId = CreatedMaterial.Count == 0 ? 1 : CreatedMaterial.Max(material => material.Id) + 1;
-                CreatedMaterial.Add(new Material(nextId, name, description, category, brand,
-                                                 minimum, maximum, barcode));
-            }
-
+            DialogResult = DialogResult.OK;
             Close();
         }
 
-        public AddMaterial(List<Material> materials, Material? materialToEdit = null)
+        public AddMaterial(MaterialApiClient apiClient, Material? materialToEdit = null)
         {
-            CreatedMaterial = materials;
+            this.apiClient = apiClient;
             materialBeingEdited = materialToEdit;
             InitializeComponent();
             categoryMaterial.Items.Clear();

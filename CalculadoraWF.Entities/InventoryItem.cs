@@ -1,4 +1,4 @@
-namespace CalculadoraWF.Models
+namespace CalculadoraWF.Entities
 {
     /// <summary>
     /// Base abstracta para cualquier artículo del inventario.
@@ -12,11 +12,17 @@ namespace CalculadoraWF.Models
         public DateTime AdmissionDate { get; }
 
         protected InventoryItem(int id, string name, string description)
+            : this(id, name, description, DateTime.Now)
+        {
+        }
+
+        // Sobrecarga: conserva la fecha de ingreso de un artículo ya guardado
+        protected InventoryItem(int id, string name, string description, DateTime admissionDate)
         {
             Id = id;
             Name = name;
             Description = description;
-            AdmissionDate = DateTime.Now;
+            AdmissionDate = admissionDate;
         }
 
         /// <summary>Texto corto que identifica al artículo.</summary>

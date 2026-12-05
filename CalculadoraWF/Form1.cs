@@ -1,5 +1,5 @@
-using CalculadoraWF.Models;
-
+using CalculadoraWF.Entities;
+using CalculadoraWF.Services;
 
 namespace CalculadoraWF
 {
@@ -9,7 +9,8 @@ namespace CalculadoraWF
         private const string DeleteColumnName = "deleteLink";
         private const string CategoryPrompt = "Categoría";
         private const string BrandPrompt = "Marca";
-        private readonly List<Material> materials = new();
+        private readonly MaterialApiClient apiClient = new();
+        private List<Material> materials = new();
         private readonly Label emptyStateLabel = new()
         {
             AutoSize = false,
@@ -71,7 +72,31 @@ namespace CalculadoraWF
 
             RefreshFilterOptions();
             RefreshMaterials();
+            Load += async (_, _) => await ReloadMaterialsAsync();
         }
+
+        // Pide los materiales a la API y vuelve a pintar la tabla.
+        private async Task ReloadMaterialsAsync()
+        {
+            try
+            {
+                materials = await apiClient.GetAllAsync();
+            }
+            catch (HttpRequestException)
+            {
+                ShowConnectionError();
+            }
+
+            RefreshMaterials();
+        }
+
+        private void ShowConnectionError() =>
+            MessageBox.Show(
+                $"No se pudo conectar con la API en {MaterialApiClient.BaseAddress}.{Environment.NewLine}" +
+                "Verifique que el proyecto CalculadoraWF.Api esté en ejecución.",
+                "Error de conexión",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Error);
 
         private void AddMaterialColumn(string propertyName, string headerText, float fillWeight)
         {
@@ -89,12 +114,14 @@ namespace CalculadoraWF
         {
         }
 
-        private void button1_Click(object sender, EventArgs e) // Boton agregar
+        private async void button1_Click(object sender, EventArgs e) // Boton agregar
         {
-            using AddMaterial popup = new AddMaterial(materials);
-            popup.ShowDialog(this);
-            // Los catálogos de filtros son estáticos: se cargan una sola vez en el constructor.
-            RefreshMaterials();
+            using AddMaterial popup = new AddMaterial(apiClient);
+            if (popup.ShowDialog(this) == DialogResult.OK)
+            {
+                // Los catálogos de filtros son estáticos: se cargan una sola vez en el constructor.
+                await ReloadMaterialsAsync();
+            }
         }
 
         private void RefreshFilterOptions()
@@ -241,7 +268,7 @@ namespace CalculadoraWF
 
         }
 
-        private void dataTable_CellContentClick(object? sender, DataGridViewCellEventArgs e)
+        private async void dataTable_CellContentClick(object? sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0 || e.ColumnIndex < 0 ||
                 dataTable.Rows[e.RowIndex].Tag is not Material material)
@@ -252,9 +279,11 @@ namespace CalculadoraWF
             var columnName = dataTable.Columns[e.ColumnIndex].Name;
             if (columnName == EditColumnName)
             {
-                using AddMaterial popup = new AddMaterial(materials, material);
-                popup.ShowDialog(this);
-                RefreshMaterials();
+                using AddMaterial popup = new AddMaterial(apiClient, material);
+                if (popup.ShowDialog(this) == DialogResult.OK)
+                {
+                    await ReloadMaterialsAsync();
+                }
             }
             else if (columnName == DeleteColumnName &&
                      MessageBox.Show(
@@ -263,13 +292,17 @@ namespace CalculadoraWF
                          MessageBoxButtons.YesNo,
                          MessageBoxIcon.Warning) == DialogResult.Yes)
             {
-                materials.Remove(material);
-                for (var index = 0; index < materials.Count; index++)
+                try
                 {
-                    materials[index].Id = index + 1;
+                    await apiClient.DeleteAsync(material.Id);
+                }
+                catch (HttpRequestException)
+                {
+                    ShowConnectionError();
+                    return;
                 }
 
-                RefreshMaterials();
+                await ReloadMaterialsAsync();
             }
         }
 
