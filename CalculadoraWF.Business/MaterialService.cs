@@ -31,7 +31,7 @@ namespace CalculadoraWF.Business
 
             var newMaterial = new Material(0, material.Name, material.Description, material.Category,
                                            material.Brand, material.MinimumExistence,
-                                           material.MaximumExistence, material.BarCode);
+                                           material.MaximumExistence, material.BarCode, material.Quantity);
             newMaterial.Id = repository.Insert(newMaterial);
             created = newMaterial;
             return errors;
@@ -55,7 +55,8 @@ namespace CalculadoraWF.Business
 
             found = true;
             existing.Update(material.Name, material.Description, material.Category, material.Brand,
-                            material.MinimumExistence, material.MaximumExistence, material.BarCode);
+                            material.MinimumExistence, material.MaximumExistence, material.BarCode,
+                            material.Quantity);
             repository.Update(existing);
             return errors;
         }

@@ -58,6 +58,19 @@ namespace CalculadoraWF.Entities
             BarCode = barCode;
         }
 
+        // Sobrecarga: actualiza también la cantidad en existencia
+        public void Update(string name, string description, string category, string brand,
+                           int minimum, int maximum, string barCode, int quantity)
+        {
+            if (quantity < 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(quantity), "La cantidad no puede ser negativa.");
+            }
+
+            Update(name, description, category, brand, minimum, maximum, barCode);
+            Quantity = quantity;
+        }
+
         // Sobrecarga de método: sumar 1 unidad o una cantidad dada
         public void AddStock() => AddStock(1);
 

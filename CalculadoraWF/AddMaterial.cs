@@ -33,7 +33,8 @@ namespace CalculadoraWF
                 brandBox.SelectedItem?.ToString() ?? string.Empty,
                 minimum,
                 maximum,
-                barcodeBox.Text);
+                barcodeBox.Text,
+                (int)quantityBox.Value);
 
             List<string> errors;
             button1.Enabled = false;
@@ -96,59 +97,8 @@ namespace CalculadoraWF
                 brandBox.SelectedItem = materialBeingEdited.Brand;
                 minimumExistence.SelectedItem = materialBeingEdited.MinimumExistence.ToString();
                 maximumExistence.SelectedItem = materialBeingEdited.MaximumExistence.ToString();
+                quantityBox.Value = materialBeingEdited.Quantity;
             }
-        }
-
-        private void AddMaterial_Load(object sender, EventArgs e)
-        {
-
-        }
-
-        private void label1_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void label3_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void groupBox1_Enter(object sender, EventArgs e)
-        {
-
-        }
-
-        private void label4_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void label3_Click_1(object sender, EventArgs e)
-        {
-
-        }
-
-        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void label5_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void AddMaterial_Load_1(object sender, EventArgs e)
-        {
-
-        }
-
-        
-
-        private void label8_Click(object sender, EventArgs e)
-        {
-
         }
     }
 }

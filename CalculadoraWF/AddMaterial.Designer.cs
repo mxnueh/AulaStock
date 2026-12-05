@@ -46,6 +46,9 @@
             descriptionLabel = new Label();
             descriptionBox = new TextBox();
             label8 = new Label();
+            quantityLabel = new Label();
+            quantityBox = new NumericUpDown();
+            ((System.ComponentModel.ISupportInitialize)quantityBox).BeginInit();
             SuspendLayout();
             // 
             // label1
@@ -57,7 +60,6 @@
             label1.Size = new Size(467, 34);
             label1.TabIndex = 5;
             label1.Text = "AGREGAR UN NUEVO MATERIAL";
-            label1.Click += label1_Click;
             // 
             // label2
             // 
@@ -86,7 +88,6 @@
             Nombre.Size = new Size(58, 17);
             Nombre.TabIndex = 8;
             Nombre.Text = "Nombre";
-            Nombre.Click += label3_Click;
             // 
             // label3
             // 
@@ -98,7 +99,6 @@
             label3.Size = new Size(67, 17);
             label3.TabIndex = 9;
             label3.Text = "Categoria";
-            label3.Click += label3_Click_1;
             // 
             // categoryMaterial
             // 
@@ -119,7 +119,6 @@
             brandBox.Name = "brandBox";
             brandBox.Size = new Size(467, 28);
             brandBox.TabIndex = 15;
-            brandBox.SelectedIndexChanged += comboBox1_SelectedIndexChanged;
             // 
             // label4
             // 
@@ -131,7 +130,6 @@
             label4.Size = new Size(45, 17);
             label4.TabIndex = 14;
             label4.Text = "Marca";
-            label4.Click += label4_Click;
             // 
             // label5
             // 
@@ -143,7 +141,6 @@
             label5.Size = new Size(120, 17);
             label5.TabIndex = 16;
             label5.Text = "Minima existencia";
-            label5.Click += label5_Click;
             // 
             // minimumExistence
             // 
@@ -174,14 +171,14 @@
             label6.Name = "label6";
             label6.Size = new Size(120, 17);
             label6.TabIndex = 18;
-            label6.Text = "Minima existencia";
+            label6.Text = "Maxima existencia";
             // 
             // button1
             // 
             button1.BackColor = Color.DarkGreen;
             button1.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             button1.ForeColor = SystemColors.HighlightText;
-            button1.Location = new Point(27, 492);
+            button1.Location = new Point(27, 552);
             button1.Name = "button1";
             button1.Size = new Size(467, 46);
             button1.TabIndex = 20;
@@ -213,7 +210,7 @@
             // 
             descriptionLabel.AutoSize = true;
             descriptionLabel.Font = new Font("Segoe UI", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            descriptionLabel.Location = new Point(28, 402);
+            descriptionLabel.Location = new Point(28, 462);
             descriptionLabel.Name = "descriptionLabel";
             descriptionLabel.Size = new Size(78, 17);
             descriptionLabel.TabIndex = 24;
@@ -221,13 +218,31 @@
             // 
             // descriptionBox
             // 
-            descriptionBox.Location = new Point(27, 422);
+            descriptionBox.Location = new Point(27, 482);
             descriptionBox.MaxLength = 100;
             descriptionBox.Multiline = true;
             descriptionBox.Name = "descriptionBox";
             descriptionBox.PlaceholderText = "  Ingrese una descripcion del material";
             descriptionBox.Size = new Size(467, 60);
             descriptionBox.TabIndex = 25;
+            // 
+            // quantityLabel
+            // 
+            quantityLabel.AutoSize = true;
+            quantityLabel.Font = new Font("Segoe UI", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            quantityLabel.Location = new Point(28, 402);
+            quantityLabel.Name = "quantityLabel";
+            quantityLabel.Size = new Size(63, 17);
+            quantityLabel.TabIndex = 26;
+            quantityLabel.Text = "Cantidad";
+            // 
+            // quantityBox
+            // 
+            quantityBox.Location = new Point(27, 422);
+            quantityBox.Maximum = new decimal(new int[] { 100000, 0, 0, 0 });
+            quantityBox.Name = "quantityBox";
+            quantityBox.Size = new Size(467, 27);
+            quantityBox.TabIndex = 24;
             // 
             // label8
             // 
@@ -236,13 +251,14 @@
             label8.Name = "label8";
             label8.Size = new Size(0, 20);
             label8.TabIndex = 21;
-            label8.Click += label8_Click;
             // 
             // AddMaterial
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(526, 558);
+            ClientSize = new Size(526, 618);
+            Controls.Add(quantityLabel);
+            Controls.Add(quantityBox);
             Controls.Add(label7);
             Controls.Add(barcodeBox);
             Controls.Add(descriptionLabel);
@@ -268,7 +284,7 @@
             ShowInTaskbar = false;
             StartPosition = FormStartPosition.CenterParent;
             Text = "AddMaterial";
-            Load += AddMaterial_Load_1;
+            ((System.ComponentModel.ISupportInitialize)quantityBox).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -293,5 +309,7 @@
         private Label descriptionLabel;
         private TextBox descriptionBox;
         private Label label8;
+        private Label quantityLabel;
+        private NumericUpDown quantityBox;
     }
 }

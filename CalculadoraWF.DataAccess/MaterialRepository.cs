@@ -50,7 +50,9 @@ namespace CalculadoraWF.DataAccess
                         MinimumExistence INT           NOT NULL,
                         MaximumExistence INT           NOT NULL,
                         BarCode          NVARCHAR(12)  NOT NULL,
-                        AdmissionDate    DATETIME2     NOT NULL
+                        AdmissionDate    DATETIME2     NOT NULL,
+                        CONSTRAINT CK_Materials_Existence CHECK (MinimumExistence >= 0 AND MaximumExistence >= MinimumExistence),
+                        CONSTRAINT CK_Materials_Quantity  CHECK (Quantity >= 0 AND Quantity <= MaximumExistence)
                     )
                     """;
                 command.ExecuteNonQuery();

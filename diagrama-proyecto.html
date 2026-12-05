@@ -191,7 +191,7 @@
         <text class="t-title" x="436" y="444">MaterialValidator</text>
         <text class="t-file" x="436" y="462">CalculadoraWF.Business</text>
         <text class="t-body" x="436" y="486">Nombre ≤ 50 · Descripción ≤ 100</text>
-        <text class="t-body" x="436" y="506">mín ≤ máx · código 12 alfanum.</text>
+        <text class="t-body" x="436" y="506">mín ≤ máx · cantidad ≤ máx · código 12</text>
       </g>
       <g class="data">
         <rect class="box" x="720" y="560" width="240" height="110" rx="10"/>
@@ -233,7 +233,7 @@
   <h2>2. Diagrama de clases</h2>
   <p class="sub">Atributos y métodos de cada clase. <code>+</code> público · <code>-</code> privado · <code>#</code> protegido. Triángulo = herencia; línea discontinua = dependencia.</p>
   <figure>
-    <svg viewBox="0 0 1000 1117" role="img" aria-label="Diagrama de clases UML">
+    <svg viewBox="0 0 1000 1134" role="img" aria-label="Diagrama de clases UML">
 <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--line)"/></marker><marker id="arrH" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--entry)"/></marker><marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M0,0 L12,6 L0,12 z" fill="var(--surface)" stroke="var(--model)" stroke-width="1.4"/></marker></defs>
 <g class="abstract">
 <rect class="box" x="30" y="20" width="300" height="223" rx="6"/>
@@ -271,7 +271,7 @@
 <line class="sep" x1="690" y1="108" x2="970" y2="108"/>
 </g>
 <g class="model">
-<rect class="box" x="30" y="293" width="300" height="308" rx="6"/>
+<rect class="box" x="30" y="293" width="300" height="325" rx="6"/>
 <text class="t-title" x="180.0" y="315" text-anchor="middle">Material</text>
 <text class="t-file" x="180.0" y="331" text-anchor="middle">Entities</text>
 <line class="sep" x1="30" y1="337" x2="330" y2="337"/>
@@ -286,10 +286,11 @@
 <text class="t-uml" x="40" y="486">+ Material(…, barCode, quantity)</text>
 <text class="t-uml" x="40" y="503">+ Material(…, barCode)</text>
 <text class="t-uml" x="40" y="520">+ Update(name, …, barCode) : void</text>
-<text class="t-uml" x="40" y="537">+ AddStock() : void</text>
-<text class="t-uml" x="40" y="554">+ AddStock(amount : int) : void</text>
-<text class="t-uml" x="40" y="571">+ GetSummary() : string «override»</text>
-<text class="t-uml" x="40" y="588">+ NeedsRestock() : bool «override»</text>
+<text class="t-uml" x="40" y="537">+ Update(name, …, barCode, quantity)</text>
+<text class="t-uml" x="40" y="554">+ AddStock() : void</text>
+<text class="t-uml" x="40" y="571">+ AddStock(amount : int) : void</text>
+<text class="t-uml" x="40" y="588">+ GetSummary() : string «override»</text>
+<text class="t-uml" x="40" y="605">+ NeedsRestock() : bool «override»</text>
 </g>
 <g class="logic">
 <rect class="box" x="360" y="293" width="300" height="172" rx="6"/>
@@ -320,85 +321,85 @@
 <text class="t-uml" x="700" y="486">- Map(reader) : Material</text>
 </g>
 <g class="entry">
-<rect class="box" x="360" y="651" width="300" height="172" rx="6"/>
-<text class="t-file" x="510.0" y="667" text-anchor="middle">«ApiController» · Api</text>
-<text class="t-title" x="510.0" y="685" text-anchor="middle">MaterialsController</text>
-<line class="sep" x1="360" y1="695" x2="660" y2="695"/>
-<text class="t-uml" x="370" y="715">- service : MaterialService</text>
-<line class="sep" x1="360" y1="722" x2="660" y2="722"/>
-<text class="t-uml" x="370" y="742">+ [HttpGet] GetAll() : List&lt;Material&gt;</text>
-<text class="t-uml" x="370" y="759">+ [HttpGet] GetById(id)</text>
-<text class="t-uml" x="370" y="776">+ [HttpPost] Create(material)</text>
-<text class="t-uml" x="370" y="793">+ [HttpPut] Update(id, material)</text>
-<text class="t-uml" x="370" y="810">+ [HttpDelete] Delete(id)</text>
+<rect class="box" x="360" y="668" width="300" height="172" rx="6"/>
+<text class="t-file" x="510.0" y="684" text-anchor="middle">«ApiController» · Api</text>
+<text class="t-title" x="510.0" y="702" text-anchor="middle">MaterialsController</text>
+<line class="sep" x1="360" y1="712" x2="660" y2="712"/>
+<text class="t-uml" x="370" y="732">- service : MaterialService</text>
+<line class="sep" x1="360" y1="739" x2="660" y2="739"/>
+<text class="t-uml" x="370" y="759">+ [HttpGet] GetAll() : List&lt;Material&gt;</text>
+<text class="t-uml" x="370" y="776">+ [HttpGet] GetById(id)</text>
+<text class="t-uml" x="370" y="793">+ [HttpPost] Create(material)</text>
+<text class="t-uml" x="370" y="810">+ [HttpPut] Update(id, material)</text>
+<text class="t-uml" x="370" y="827">+ [HttpDelete] Delete(id)</text>
 </g>
 <g class="ui">
-<rect class="box" x="690" y="651" width="280" height="189" rx="6"/>
-<text class="t-title" x="830.0" y="673" text-anchor="middle">MaterialApiClient</text>
-<text class="t-file" x="830.0" y="689" text-anchor="middle">CalculadoraWF · Services</text>
-<line class="sep" x1="690" y1="695" x2="970" y2="695"/>
-<text class="t-uml" x="700" y="715">+ BaseAddress : string {const}</text>
-<text class="t-uml" x="700" y="732">- Http : HttpClient {static}</text>
-<line class="sep" x1="690" y1="739" x2="970" y2="739"/>
-<text class="t-uml" x="700" y="759">+ GetAllAsync() : Task&lt;List&lt;Material&gt;&gt;</text>
-<text class="t-uml" x="700" y="776">+ CreateAsync(m) : Task&lt;List&lt;string&gt;&gt;</text>
-<text class="t-uml" x="700" y="793">+ UpdateAsync(m) : Task&lt;List&lt;string&gt;&gt;</text>
-<text class="t-uml" x="700" y="810">+ DeleteAsync(id) : Task</text>
-<text class="t-uml" x="700" y="827">- ReadErrorsAsync(response)</text>
+<rect class="box" x="690" y="668" width="280" height="189" rx="6"/>
+<text class="t-title" x="830.0" y="690" text-anchor="middle">MaterialApiClient</text>
+<text class="t-file" x="830.0" y="706" text-anchor="middle">CalculadoraWF · Services</text>
+<line class="sep" x1="690" y1="712" x2="970" y2="712"/>
+<text class="t-uml" x="700" y="732">+ BaseAddress : string {const}</text>
+<text class="t-uml" x="700" y="749">- Http : HttpClient {static}</text>
+<line class="sep" x1="690" y1="756" x2="970" y2="756"/>
+<text class="t-uml" x="700" y="776">+ GetAllAsync() : Task&lt;List&lt;Material&gt;&gt;</text>
+<text class="t-uml" x="700" y="793">+ CreateAsync(m) : Task&lt;List&lt;string&gt;&gt;</text>
+<text class="t-uml" x="700" y="810">+ UpdateAsync(m) : Task&lt;List&lt;string&gt;&gt;</text>
+<text class="t-uml" x="700" y="827">+ DeleteAsync(id) : Task</text>
+<text class="t-uml" x="700" y="844">- ReadErrorsAsync(response)</text>
 </g>
 <g class="note">
-<rect class="box" x="30" y="651" width="300" height="190" rx="6"/>
-<text class="t-title" x="44" y="675">Proyectos / capas</text>
-<text class="t-body" x="44" y="701"><tspan class="dot-model">■</tspan> CalculadoraWF.Entities · Entidades</text>
-<text class="t-body" x="44" y="723"><tspan class="dot-data">■</tspan> CalculadoraWF.DataAccess · Datos</text>
-<text class="t-body" x="44" y="745"><tspan class="dot-logic">■</tspan> CalculadoraWF.Business · Negocio</text>
-<text class="t-body" x="44" y="767"><tspan class="dot-entry">■</tspan> CalculadoraWF.Api · Servicio</text>
-<text class="t-body" x="44" y="789"><tspan class="dot-ui">■</tspan> CalculadoraWF · Presentación</text>
-<text class="t-edge" x="44" y="817">Material y MaterialOptions se comparten</text>
-<text class="t-edge" x="44" y="833">entre cliente y servidor.</text>
+<rect class="box" x="30" y="668" width="300" height="190" rx="6"/>
+<text class="t-title" x="44" y="692">Proyectos / capas</text>
+<text class="t-body" x="44" y="718"><tspan class="dot-model">■</tspan> CalculadoraWF.Entities · Entidades</text>
+<text class="t-body" x="44" y="740"><tspan class="dot-data">■</tspan> CalculadoraWF.DataAccess · Datos</text>
+<text class="t-body" x="44" y="762"><tspan class="dot-logic">■</tspan> CalculadoraWF.Business · Negocio</text>
+<text class="t-body" x="44" y="784"><tspan class="dot-entry">■</tspan> CalculadoraWF.Api · Servicio</text>
+<text class="t-body" x="44" y="806"><tspan class="dot-ui">■</tspan> CalculadoraWF · Presentación</text>
+<text class="t-edge" x="44" y="834">Material y MaterialOptions se comparten</text>
+<text class="t-edge" x="44" y="850">entre cliente y servidor.</text>
 </g>
 <g class="ui">
-<rect class="box" x="360" y="891" width="300" height="155" rx="6"/>
-<text class="t-file" x="510.0" y="907" text-anchor="middle">«Form» · CalculadoraWF</text>
-<text class="t-title" x="510.0" y="925" text-anchor="middle">AddMaterial</text>
-<line class="sep" x1="360" y1="935" x2="660" y2="935"/>
-<text class="t-uml" x="370" y="955">- apiClient : MaterialApiClient</text>
-<text class="t-uml" x="370" y="972">- materialBeingEdited : Material?</text>
-<line class="sep" x1="360" y1="979" x2="660" y2="979"/>
-<text class="t-uml" x="370" y="999">+ AddMaterial()</text>
-<text class="t-uml" x="370" y="1016">+ AddMaterial(apiClient, materialToEdit?)</text>
-<text class="t-uml" x="370" y="1033">- button1_Click() «async»</text>
+<rect class="box" x="360" y="908" width="300" height="155" rx="6"/>
+<text class="t-file" x="510.0" y="924" text-anchor="middle">«Form» · CalculadoraWF</text>
+<text class="t-title" x="510.0" y="942" text-anchor="middle">AddMaterial</text>
+<line class="sep" x1="360" y1="952" x2="660" y2="952"/>
+<text class="t-uml" x="370" y="972">- apiClient : MaterialApiClient</text>
+<text class="t-uml" x="370" y="989">- materialBeingEdited : Material?</text>
+<line class="sep" x1="360" y1="996" x2="660" y2="996"/>
+<text class="t-uml" x="370" y="1016">+ AddMaterial()</text>
+<text class="t-uml" x="370" y="1033">+ AddMaterial(apiClient, materialToEdit?)</text>
+<text class="t-uml" x="370" y="1050">- button1_Click() «async»</text>
 </g>
 <g class="ui">
-<rect class="box" x="690" y="891" width="280" height="206" rx="6"/>
-<text class="t-file" x="830.0" y="907" text-anchor="middle">«Form» · CalculadoraWF</text>
-<text class="t-title" x="830.0" y="925" text-anchor="middle">Form1</text>
-<line class="sep" x1="690" y1="935" x2="970" y2="935"/>
-<text class="t-uml" x="700" y="955">- apiClient : MaterialApiClient</text>
-<text class="t-uml" x="700" y="972">- materials : List&lt;Material&gt;</text>
-<text class="t-uml" x="700" y="989">- emptyStateLabel : Label</text>
-<line class="sep" x1="690" y1="996" x2="970" y2="996"/>
-<text class="t-uml" x="700" y="1016">- ReloadMaterialsAsync() : Task</text>
-<text class="t-uml" x="700" y="1033">- RefreshMaterials() : void</text>
-<text class="t-uml" x="700" y="1050">- RefreshMaterials(category, brand)</text>
-<text class="t-uml" x="700" y="1067">- RefreshFilterOptions() : void</text>
-<text class="t-uml" x="700" y="1084">- UpdateEmptyState(count, cat, brand)</text>
+<rect class="box" x="690" y="908" width="280" height="206" rx="6"/>
+<text class="t-file" x="830.0" y="924" text-anchor="middle">«Form» · CalculadoraWF</text>
+<text class="t-title" x="830.0" y="942" text-anchor="middle">Form1</text>
+<line class="sep" x1="690" y1="952" x2="970" y2="952"/>
+<text class="t-uml" x="700" y="972">- apiClient : MaterialApiClient</text>
+<text class="t-uml" x="700" y="989">- materials : List&lt;Material&gt;</text>
+<text class="t-uml" x="700" y="1006">- emptyStateLabel : Label</text>
+<line class="sep" x1="690" y1="1013" x2="970" y2="1013"/>
+<text class="t-uml" x="700" y="1033">- ReloadMaterialsAsync() : Task</text>
+<text class="t-uml" x="700" y="1050">- RefreshMaterials() : void</text>
+<text class="t-uml" x="700" y="1067">- RefreshMaterials(category, brand)</text>
+<text class="t-uml" x="700" y="1084">- RefreshFilterOptions() : void</text>
+<text class="t-uml" x="700" y="1101">- UpdateEmptyState(count, cat, brand)</text>
 </g>
 <path class="inherit" d="M180 293 V245" marker-end="url(#tri)"/>
 <text class="t-edge" x="190" y="273" style="fill:var(--model)">hereda</text>
 <path class="edge dash" d="M510 293 V149" marker-end="url(#arr)"/>
 <text class="t-edge" x="520" y="273">valida con</text>
 <path class="edge" d="M660 363 H688" marker-end="url(#arr)"/>
-<path class="edge" d="M510 651 V467" marker-end="url(#arr)"/>
-<text class="t-edge" x="520" y="631">usa</text>
-<path class="edge http" d="M690 741 H662" marker-end="url(#arrH)"/>
-<text class="t-edge" x="675.0" y="733" text-anchor="middle" style="fill:var(--entry)">HTTP</text>
+<path class="edge" d="M510 668 V467" marker-end="url(#arr)"/>
+<text class="t-edge" x="520" y="648">usa</text>
+<path class="edge http" d="M690 758 H662" marker-end="url(#arrH)"/>
+<text class="t-edge" x="675.0" y="750" text-anchor="middle" style="fill:var(--entry)">HTTP</text>
 <text class="t-edge" x="830" y="517" text-anchor="middle">→ dbo.Materials (SQL Server)</text>
-<path class="edge" d="M830 891 V842" marker-end="url(#arr)"/>
-<path class="edge" d="M510 891 V873 H730 V842" marker-end="url(#arr)"/>
-<text class="t-edge" x="520" y="867">usan</text>
-<path class="edge dash" d="M690 951 H662" marker-end="url(#arr)"/>
-<text class="t-edge" x="675.0" y="943" text-anchor="middle">crea</text>
+<path class="edge" d="M830 908 V859" marker-end="url(#arr)"/>
+<path class="edge" d="M510 908 V890 H730 V859" marker-end="url(#arr)"/>
+<text class="t-edge" x="520" y="884">usan</text>
+<path class="edge dash" d="M690 968 H662" marker-end="url(#arr)"/>
+<text class="t-edge" x="675.0" y="960" text-anchor="middle">crea</text>
 </svg>
     <div class="legend">
       <span class="lg-ui">Presentación</span>
@@ -520,8 +521,8 @@
         <tr><td><code>Description</code> · base</td><td>string</td><td>NVARCHAR(100)</td><td>descriptionBox (obligatorio, ≤ 100)</td></tr>
         <tr><td><code>Category</code></td><td>string</td><td>NVARCHAR(100)</td><td>categoryMaterial ← MaterialOptions.Categories</td></tr>
         <tr><td><code>Brand</code></td><td>string</td><td>NVARCHAR(50)</td><td>brandBox ← MaterialOptions.Brands</td></tr>
-        <tr><td><code>Quantity</code></td><td>int</td><td>INT</td><td>0 al crear; sube con <code>AddStock()</code></td></tr>
-        <tr><td><code>MinimumExistence</code></td><td>int</td><td>INT</td><td>minimumExistence (≤ máxima)</td></tr>
+        <tr><td><code>Quantity</code></td><td>int</td><td>INT · CHECK 0 … máxima</td><td>quantityBox (entre 0 y la existencia máxima)</td></tr>
+        <tr><td><code>MinimumExistence</code></td><td>int</td><td>INT · CHECK ≥ 0</td><td>minimumExistence (≤ máxima)</td></tr>
         <tr><td><code>MaximumExistence</code></td><td>int</td><td>INT</td><td>maximumExistence</td></tr>
         <tr><td><code>BarCode</code></td><td>string</td><td>NVARCHAR(12)</td><td>barcodeBox (12 alfanuméricos)</td></tr>
         <tr><td><code>AdmissionDate</code> · base</td><td>DateTime (solo lectura)</td><td>DATETIME2</td><td><code>DateTime.Now</code> al crear; se conserva al leer de la base</td></tr>
@@ -538,7 +539,7 @@
         <tr><td>Clases normales</td><td class="ok">✓</td><td><code>Material</code>, <code>MaterialService</code>, <code>MaterialRepository</code>, <code>MaterialApiClient</code>, <code>MaterialsController</code></td></tr>
         <tr><td>Constructores</td><td class="ok">✓</td><td><code>InventoryItem</code> ×2 (protegidos), <code>Material</code> ×3 con <code>: base</code> / <code>: this</code>, <code>MaterialService(repo)</code>, <code>MaterialRepository(cadena)</code>, <code>AddMaterial</code> ×2</td></tr>
         <tr><td>Clases abstractas</td><td class="ok">✓</td><td><code>InventoryItem</code> con <code>GetSummary()</code> y <code>NeedsRestock()</code> abstractos; <code>Material</code> los sobrescribe</td></tr>
-        <tr><td>Sobrecargas</td><td class="ok">✓</td><td><code>AddStock()</code>/<code>AddStock(int)</code>, <code>Validate(campos)</code>/<code>Validate(Material)</code>, <code>RefreshMaterials()</code>/<code>(cat, marca)</code>, constructores de <code>Material</code> e <code>InventoryItem</code></td></tr>
+        <tr><td>Sobrecargas</td><td class="ok">✓</td><td><code>AddStock()</code>/<code>AddStock(int)</code>, <code>Update(…)</code>/<code>Update(…, quantity)</code>, <code>Validate(campos)</code>/<code>Validate(Material)</code>, <code>RefreshMaterials()</code>/<code>(cat, marca)</code>, constructores de <code>Material</code> e <code>InventoryItem</code></td></tr>
         <tr><td>Optimización</td><td class="ok">✓</td><td>Filas con un solo <code>AddRange</code> · <code>DisplayedCells</code> · <code>[GeneratedRegex]</code> · diálogos con <code>using</code> · un único <code>HttpClient</code> estático · repositorio singleton · filtros en memoria sin llamar a la API</td></tr>
         <tr><td>Conexión a base de datos</td><td class="ok">✓</td><td><code>MaterialRepository</code> con ADO.NET sobre SQL Server, consultas parametrizadas</td></tr>
         <tr><td>Separación de capas</td><td class="ok">✓</td><td>Entidades · Datos · Negocio · Servicio · Presentación (5 proyectos)</td></tr>
@@ -552,9 +553,7 @@
   <div class="card warn" style="margin-top:12px">
     <ul>
       <li><b>Orden de arranque:</b> la API (<code>CalculadoraWF.Api</code>) debe estar en ejecución antes de abrir el cliente.</li>
-      <li><b>Cantidad:</b> el modelo la soporta, pero el formulario no tiene un campo para escribirla, así que siempre empieza en 0.</li>
-      <li>En <code>AddMaterial.Designer.cs</code>, <code>label6</code> (existencia máxima) también dice «Minima existencia».</li>
-      <li>Hay varios manejadores vacíos (<code>label1_Click</code>, <code>button3_Click</code>, <code>groupBox1_Enter</code>…) generados por el diseñador.</li>
+      <li>El diagrama de la sección 4 muestra los tipos que crea <code>EnsureDatabase()</code>; una base creada a mano puede tener longitudes distintas.</li>
     </ul>
   </div>
 </main>

@@ -110,10 +110,6 @@ namespace CalculadoraWF
             });
         }
 
-        private void Form1_Load(object sender, EventArgs e)
-        {
-        }
-
         private async void button1_Click(object sender, EventArgs e) // Boton agregar
         {
             using AddMaterial popup = new AddMaterial(apiClient);
@@ -248,26 +244,6 @@ namespace CalculadoraWF
             RefreshMaterials();
         }
 
-        private void label1_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void button3_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void button2_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void tableLayoutPanel1_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
         private async void dataTable_CellContentClick(object? sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0 || e.ColumnIndex < 0 ||
@@ -304,11 +280,6 @@ namespace CalculadoraWF
 
                 await ReloadMaterialsAsync();
             }
-        }
-
-        private void label2_Click(object sender, EventArgs e)
-        {
-
         }
     }
 }

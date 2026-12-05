@@ -10,8 +10,9 @@ namespace CalculadoraWF.Business
         private static partial Regex BarCodePattern();
 
         // Sobrecarga: valida un Material ya construido
-        public static List<string> Validate(Material material) =>
-            Validate(
+        public static List<string> Validate(Material material)
+        {
+            var errors = Validate(
                 material.Name,
                 material.Description,
                 material.Category,
@@ -21,6 +22,18 @@ namespace CalculadoraWF.Business
                 material.BarCode,
                 out _,
                 out _);
+
+            if (material.Quantity < 0)
+            {
+                errors.Add("La cantidad no puede ser negativa.");
+            }
+            else if (material.Quantity > material.MaximumExistence)
+            {
+                errors.Add("La cantidad no puede superar la existencia máxima.");
+            }
+
+            return errors;
+        }
 
         public static List<string> Validate(
             string? name,

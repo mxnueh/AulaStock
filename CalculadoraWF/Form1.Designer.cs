@@ -60,7 +60,6 @@
             label1.Size = new Size(868, 34);
             label1.TabIndex = 4;
             label1.Text = "ORGANIZA EL INVENTARIO DE TUS MATERIALES ESCOLARES";
-            label1.Click += label1_Click;
             // 
             // dataTable
             // 
@@ -84,7 +83,6 @@
             label2.Size = new Size(59, 19);
             label2.TabIndex = 6;
             label2.Text = "Filtros";
-            label2.Click += label2_Click;
             // 
             // categoryFilter
             // 
