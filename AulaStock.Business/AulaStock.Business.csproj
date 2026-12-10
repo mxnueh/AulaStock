@@ -7,8 +7,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\CalculadoraWF.Entities\CalculadoraWF.Entities.csproj" />
-    <ProjectReference Include="..\CalculadoraWF.DataAccess\CalculadoraWF.DataAccess.csproj" />
+    <ProjectReference Include="..\AulaStock.Entities\AulaStock.Entities.csproj" />
+    <ProjectReference Include="..\AulaStock.DataAccess\AulaStock.DataAccess.csproj" />
   </ItemGroup>
 
 </Project>

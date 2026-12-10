@@ -1,4 +1,4 @@
-﻿namespace CalculadoraWF
+﻿namespace AulaStock
 {
     partial class AddMaterial
     {
@@ -283,7 +283,7 @@
             Name = "AddMaterial";
             ShowInTaskbar = false;
             StartPosition = FormStartPosition.CenterParent;
-            Text = "AddMaterial";
+            Text = "AulaStock — Nuevo material";
             ((System.ComponentModel.ISupportInitialize)quantityBox).EndInit();
             ResumeLayout(false);
             PerformLayout();

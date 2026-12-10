@@ -1,4 +1,4 @@
-﻿namespace CalculadoraWF
+﻿namespace AulaStock
 {
     partial class Form1
     {
@@ -122,7 +122,7 @@
             Controls.Add(label1);
             Controls.Add(button1);
             Name = "Form1";
-            Text = "Form1";
+            Text = "AulaStock — Inventario de materiales escolares";
             ((System.ComponentModel.ISupportInitialize)dataTable).EndInit();
             ResumeLayout(false);
             PerformLayout();

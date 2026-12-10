@@ -1,4 +1,4 @@
-namespace CalculadoraWF.Entities
+namespace AulaStock.Entities
 {
     public static class MaterialOptions
     {

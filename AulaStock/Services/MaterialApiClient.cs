@@ -1,8 +1,8 @@
 using System.Net;
 using System.Net.Http.Json;
-using CalculadoraWF.Entities;
+using AulaStock.Entities;
 
-namespace CalculadoraWF.Services
+namespace AulaStock.Services
 {
     /// <summary>
     /// Cliente HTTP de la API: la interfaz nunca accede a la base de datos directamente.

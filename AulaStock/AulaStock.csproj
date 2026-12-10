@@ -9,7 +9,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\CalculadoraWF.Entities\CalculadoraWF.Entities.csproj" />
+    <ProjectReference Include="..\AulaStock.Entities\AulaStock.Entities.csproj" />
   </ItemGroup>
 
   <ItemGroup>

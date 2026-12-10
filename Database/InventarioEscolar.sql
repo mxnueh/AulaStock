@@ -1,6 +1,6 @@
 -- =============================================================
 -- Base de datos: InventarioEscolar (SQL Server)
--- Sistema de Inventario de Materiales Escolares - CalculadoraWF
+-- Sistema de Inventario de Materiales Escolares - AulaStock
 -- Ejecutar en SQL Server Management Studio o con:
 --   sqlcmd -S localhost -E -i Database\InventarioEscolar.sql
 -- =============================================================

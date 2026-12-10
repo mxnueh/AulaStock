@@ -1,4 +1,4 @@
-namespace CalculadoraWF
+namespace AulaStock
 {
     internal static class Program
     {

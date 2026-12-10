@@ -1,8 +1,8 @@
-using CalculadoraWF.Business;
-using CalculadoraWF.Entities;
+using AulaStock.Business;
+using AulaStock.Entities;
 using Microsoft.AspNetCore.Mvc;
 
-namespace CalculadoraWF.Api.Controllers
+namespace AulaStock.Api.Controllers
 {
     [ApiController]
     [Route("api/materials")]

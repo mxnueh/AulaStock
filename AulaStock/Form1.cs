@@ -1,7 +1,7 @@
-using CalculadoraWF.Entities;
-using CalculadoraWF.Services;
+using AulaStock.Entities;
+using AulaStock.Services;
 
-namespace CalculadoraWF
+namespace AulaStock
 {
     public partial class Form1 : Form
     {
@@ -93,7 +93,7 @@ namespace CalculadoraWF
         private void ShowConnectionError() =>
             MessageBox.Show(
                 $"No se pudo conectar con la API en {MaterialApiClient.BaseAddress}.{Environment.NewLine}" +
-                "Verifique que el proyecto CalculadoraWF.Api esté en ejecución.",
+                "Verifique que el proyecto AulaStock.Api esté en ejecución.",
                 "Error de conexión",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Error);

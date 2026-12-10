@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="AulaStock.Entities/AulaStock.Entities.csproj" />
+  <Project Path="AulaStock.DataAccess/AulaStock.DataAccess.csproj" />
+  <Project Path="AulaStock.Business/AulaStock.Business.csproj" />
+  <Project Path="AulaStock.Api/AulaStock.Api.csproj">
+    <BuildDependency Project="AulaStock/AulaStock.csproj" />
+  </Project>
+  <Project Path="AulaStock/AulaStock.csproj" />
+</Solution>

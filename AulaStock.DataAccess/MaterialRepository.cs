@@ -1,7 +1,7 @@
-using CalculadoraWF.Entities;
+using AulaStock.Entities;
 using Microsoft.Data.SqlClient;
 
-namespace CalculadoraWF.DataAccess
+namespace AulaStock.DataAccess
 {
     /// <summary>
     /// Capa de acceso a datos: única clase que habla con la base de datos SQL Server.

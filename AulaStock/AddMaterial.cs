@@ -1,5 +1,5 @@
-﻿using CalculadoraWF.Entities;
-using CalculadoraWF.Services;
+﻿using AulaStock.Entities;
+using AulaStock.Services;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -8,7 +8,7 @@ using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
 
-namespace CalculadoraWF
+namespace AulaStock
 {
     public partial class AddMaterial : Form
     {
@@ -88,6 +88,7 @@ namespace CalculadoraWF
 
             if (materialBeingEdited is not null)
             {
+                Text = "AulaStock — Editar material";
                 label1.Text = "EDITAR MATERIAL";
                 button1.Text = "Guardar cambios";
                 nameBox.Text = materialBeingEdited.Name;

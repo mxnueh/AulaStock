@@ -1,4 +1,4 @@
-# CalculadoraWF · Sistema de Inventario de Materiales Escolares
+# AulaStock · Sistema de Inventario de Materiales Escolares
 
 ## Idea del proyecto
 
@@ -29,29 +29,29 @@ El sistema está dividido en un **cliente Windows Forms** y un **servidor (API R
 
 ```
 ┌──────────────────────────────┐   HTTP + JSON   ┌───────────────────────────────────────────┐
-│ CalculadoraWF (WinForms)     │ ──────────────► │ CalculadoraWF.Api (ASP.NET Core)          │
-│ Capa de Presentación         │                 │   └► CalculadoraWF.Business  (Negocio)    │
-└──────────────────────────────┘                 │        └► CalculadoraWF.DataAccess (Datos)│──► SQL Server
+│ AulaStock (WinForms)     │ ──────────────► │ AulaStock.Api (ASP.NET Core)          │
+│ Capa de Presentación         │                 │   └► AulaStock.Business  (Negocio)    │
+└──────────────────────────────┘                 │        └► AulaStock.DataAccess (Datos)│──► SQL Server
               │                                  └───────────────────────────────────────────┘
-              └──────── CalculadoraWF.Entities (Entidades compartidas) ────────┘
+              └──────── AulaStock.Entities (Entidades compartidas) ────────┘
 ```
 
 | Proyecto | Capa | Contenido |
 |---|---|---|
-| `CalculadoraWF.Entities` | Entidades | `InventoryItem` (abstracta), `Material`, `MaterialOptions` |
-| `CalculadoraWF.DataAccess` | Datos | `MaterialRepository` (ADO.NET + SQL Server) |
-| `CalculadoraWF.Business` | Negocio | `MaterialService`, `MaterialValidator` |
-| `CalculadoraWF.Api` | Servicio | `MaterialsController` (`api/materials`) |
-| `CalculadoraWF` | Presentación | `Form1`, `AddMaterial`, `MaterialApiClient` |
+| `AulaStock.Entities` | Entidades | `InventoryItem` (abstracta), `Material`, `MaterialOptions` |
+| `AulaStock.DataAccess` | Datos | `MaterialRepository` (ADO.NET + SQL Server) |
+| `AulaStock.Business` | Negocio | `MaterialService`, `MaterialValidator` |
+| `AulaStock.Api` | Servicio | `MaterialsController` (`api/materials`) |
+| `AulaStock` | Presentación | `Form1`, `AddMaterial`, `MaterialApiClient` |
 
 El diagrama completo (arquitectura y diagrama de clases) está en [`diagrama-proyecto.html`](diagrama-proyecto.html) y la presentación en [`presentacion.html`](presentacion.html).
 
 ## Cómo ejecutarlo
 
-1. Tener SQL Server en `localhost` (la cadena de conexión está en `CalculadoraWF.Api/appsettings.json`). La base `InventarioEscolar` y la tabla `Materials` se crean solas la primera vez.
-2. Ejecutar `CalculadoraWF.Api` (queda escuchando en `http://localhost:5080`).
-3. Ejecutar `CalculadoraWF`.
+1. Tener SQL Server en `localhost` (la cadena de conexión está en `AulaStock.Api/appsettings.json`). La base `InventarioEscolar` y la tabla `Materials` se crean solas la primera vez.
+2. Ejecutar `AulaStock.Api` (queda escuchando en `http://localhost:5080`).
+3. Ejecutar `AulaStock`.
 
-En Visual Studio: clic derecho en la solución → **Configurar proyectos de inicio** → **Varios proyectos de inicio** → marcar *Iniciar* en `CalculadoraWF.Api` y `CalculadoraWF`.
+En Visual Studio: clic derecho en la solución → **Configurar proyectos de inicio** → **Varios proyectos de inicio** → marcar *Iniciar* en `AulaStock.Api` y `AulaStock`.
 
 Requisitos: .NET 10 SDK y SQL Server.

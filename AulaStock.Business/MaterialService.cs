@@ -1,7 +1,7 @@
-using CalculadoraWF.DataAccess;
-using CalculadoraWF.Entities;
+using AulaStock.DataAccess;
+using AulaStock.Entities;
 
-namespace CalculadoraWF.Business
+namespace AulaStock.Business
 {
     /// <summary>
     /// Capa de negocio: aplica las reglas (validación) antes de llegar a la capa de datos.

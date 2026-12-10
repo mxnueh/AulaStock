@@ -1,5 +1,5 @@
-using CalculadoraWF.Business;
-using CalculadoraWF.DataAccess;
+using AulaStock.Business;
+using AulaStock.DataAccess;
 
 var builder = WebApplication.CreateBuilder(args);
 

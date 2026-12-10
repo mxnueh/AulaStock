@@ -1,4 +1,4 @@
-namespace CalculadoraWF.Entities
+namespace AulaStock.Entities
 {
     /// <summary>
     /// Base abstracta para cualquier artículo del inventario.

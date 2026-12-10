@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AulaStock.Entities\AulaStock.Entities.csproj" />
+    <ProjectReference Include="..\AulaStock.DataAccess\AulaStock.DataAccess.csproj" />
+    <ProjectReference Include="..\AulaStock.Business\AulaStock.Business.csproj" />
+  </ItemGroup>
+
+</Project>

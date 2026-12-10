@@ -1,7 +1,7 @@
 using System.Text.RegularExpressions;
-using CalculadoraWF.Entities;
+using AulaStock.Entities;
 
-namespace CalculadoraWF.Business
+namespace AulaStock.Business
 {
     public static partial class MaterialValidator
     {

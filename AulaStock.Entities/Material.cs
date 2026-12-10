@@ -1,6 +1,6 @@
 ﻿using System.Text.Json.Serialization;
 
-namespace CalculadoraWF.Entities
+namespace AulaStock.Entities
 {
     public class Material : InventoryItem
     {
